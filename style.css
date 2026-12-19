@@ -1,0 +1,90 @@
+/* STYLE.CSS - meja scrapbook: kain merah, kertas sobek, huruf tempel. */
+:root{--desk:#8e2d43;--paper:#f6ecd9;--ink:#4a2530;--soft:#7a4652;--rose:#973044;--cream:#fff4e6;--ring:#ffe9a8;--sage:#7f9a78;--ease:cubic-bezier(.2,.8,.2,1);--mx:0;--my:0}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;min-height:100svh;position:relative;background:var(--desk);color:var(--cream);font-family:Quicksand,system-ui,sans-serif;overflow-x:hidden}
+/* tekstur kain + lipatan kertas (statis) */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+ linear-gradient(90deg,transparent calc(33% - 1px),rgba(0,0,0,.2) 33%,rgba(255,255,255,.08) calc(33% + 1px),transparent calc(33% + 3px)),
+ linear-gradient(transparent calc(52% - 1px),rgba(0,0,0,.16) 52%,rgba(255,255,255,.07) calc(52% + 1px),transparent calc(52% + 3px)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E")}
+.sym{position:absolute}
+.desk{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 72px}
+.scene{width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center}
+.scene[hidden]{display:none}
+.scene:not([hidden]){animation:fade .4s var(--ease)}
+@keyframes fade{from{opacity:0}}
+button{font:inherit}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+[tabindex="-1"]:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.sheet [tabindex="-1"]:focus-visible{outline-color:var(--ink)}
+
+/* huruf tempel */
+.cut{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translate(calc(var(--mx)*8px),calc(var(--my)*6px));transition:transform .3s var(--ease)}
+.cut .w{display:flex;gap:4px;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.32))}
+.cut .l{display:grid;place-items:center;min-width:1.05em;padding:.05em .1em;font:400 clamp(30px,9.3vw,66px)/1.05 var(--f);background:var(--b);color:var(--c);transform:rotate(var(--r)) translateY(var(--y));clip-path:polygon(2% 3%,40% 0,98% 4%,100% 55%,96% 100%,50% 96%,3% 100%,0 48%);cursor:pointer;transition:transform .25s var(--ease);animation:drop .7s var(--ease) backwards;animation-delay:calc(var(--n)*60ms)}
+.cut .l:hover{transform:rotate(calc(var(--r)*-1)) translateY(-5px) scale(1.08)}
+.cut .l.pop{animation:pop .35s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r)*4))}}
+@keyframes pop{50%{transform:scale(1.3) rotate(calc(var(--r)*-2))}}
+.hand{margin:10px 0 0;font:600 clamp(36px,11vw,56px)/1.1 "Dancing Script",cursive;color:var(--cream);transform:rotate(-4deg) translate(calc(var(--mx)*-6px),calc(var(--my)*-4px));transition:transform .3s var(--ease);animation:rise .8s var(--ease) .7s backwards}
+.hand.big{font-size:clamp(34px,9vw,48px);transform:none;margin-bottom:6px}
+
+.paper-btn{margin-top:22px;min-height:48px;padding:12px 26px;border:0;border-radius:2px;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;box-shadow:2px 4px 0 rgba(0,0,0,.3);transform:rotate(-1.5deg);transition:transform .25s var(--ease),box-shadow .25s;animation:rise .7s var(--ease) 1.1s backwards}
+.paper-btn:hover{transform:rotate(0) translateY(-3px);box-shadow:3px 8px 0 rgba(0,0,0,.28)}
+.paper-btn:active{transform:translateY(1px);box-shadow:1px 2px 0 rgba(0,0,0,.3)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+
+/* bunga */
+.bq{position:fixed;bottom:-6px;z-index:1;width:clamp(96px,27vw,160px);pointer-events:none}
+.bl{left:0}.br{right:0;transform:scaleX(-1)}
+.bq svg{display:block;width:100%;overflow:visible;transform-origin:50% 100%;animation:grow 1.1s var(--ease) .9s backwards}
+.fh{transform-box:fill-box;transform-origin:center;animation:bloom .9s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(1.3s + var(--d))}
+@keyframes grow{from{transform:scale(.45)}}
+@keyframes bloom{from{transform:scale(.15) rotate(-50deg)}}
+
+/* kartu pilihan */
+.cards{list-style:none;margin:22px 0 0;padding:0;width:100%;max-width:420px;display:grid;gap:20px}
+.card{position:relative;width:100%;min-height:88px;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;box-shadow:2px 5px 0 rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .3s var(--ease);animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--n)*120ms + .15s)}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:66px;height:22px;margin-left:-33px;background:rgba(232,200,130,.9);transform:rotate(var(--t))}
+.card:hover{transform:rotate(0) translateY(-5px)}
+.card:active{transform:rotate(0) translateY(1px)}
+.card .ic{flex:none;width:46px;height:46px}
+.card b{display:block;font:400 23px/1.15 "DM Serif Display",Georgia,serif}
+.card small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--soft)}
+@media(min-width:720px){.cards{max-width:780px;grid-template-columns:repeat(3,1fr);gap:26px}.card{flex-direction:column;justify-content:center;min-height:180px;text-align:center}.card .ic{width:58px;height:58px}}
+
+/* kertas surat bergaris */
+.sheet{position:relative;width:min(100%,420px);padding:30px 22px 40px 56px;background:#fffaf0;color:var(--ink);box-shadow:3px 6px 0 rgba(0,0,0,.3);transform:rotate(-1deg);
+ background-image:linear-gradient(90deg,transparent 42px,#d9626f 42px 44px,transparent 44px),repeating-linear-gradient(transparent 0 31px,#cdbba2 31px 32px);background-position:0 0,0 30px}
+.sheet h2{margin:0;font:400 26px/32px "DM Serif Display",Georgia,serif}
+.sheet .to{margin:0;font:600 28px/32px "Dancing Script",cursive;color:var(--rose)}
+.sheet .msg{margin:0;font-size:16px;line-height:32px;font-weight:600;color:var(--ink)}
+.sheet .quote{margin:0;font:italic 400 19px/32px "DM Serif Display",Georgia,serif;color:var(--rose)}
+.sheet .sign{margin:32px 0 0;font:600 28px/32px "Dancing Script",cursive;color:var(--rose)}
+.rv{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i)*170ms + .25s)}
+.sheet .bq{position:absolute;right:-22px;bottom:-30px;width:118px;z-index:2}
+@media(max-width:480px){.sheet .bq{right:-8px;bottom:-24px;width:clamp(88px,26vw,110px)}}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:8px}
+.nav .paper-btn{animation-delay:.9s}
+
+/* player */
+.player{position:fixed;z-index:30;top:max(10px,env(safe-area-inset-top));right:10px;width:min(250px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;padding:8px 12px 10px 8px;background:var(--cream);color:var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.3);transform:rotate(1deg)}
+.pbtn{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:2px;background:var(--rose);color:#fff;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.pbtn:hover{background:#7f2439;transform:translateY(-2px)}
+.pbtn:active{transform:translateY(1px)}
+.pbtn:focus-visible{outline-color:var(--ink)}
+.pbtn svg{width:22px;height:22px;fill:currentColor}
+.i-pause,.player.on .i-play{display:none}.player.on .i-pause{display:block}
+.pinfo{min-width:0}.pinfo p{margin:0}
+.ptitle{font-size:13px;font-weight:700}.pnote{font-size:12px;color:var(--soft)}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#e6cfc4}
+.pbar span{display:block;height:100%;width:0;background:var(--rose)}
+.foot{position:absolute;z-index:1;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:#ffd9de}
+.foot span{color:var(--cream);font-weight:700}
+
+/* kertas konfeti, sekali jalan */
+.confetti{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:9px;height:14px;background:var(--c);animation:fall var(--t) ease-in var(--dl) forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--r));opacity:.3}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}

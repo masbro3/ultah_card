@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Selamat Ulang Tahun, Zee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script:wght@600&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:wght@900&family=Quicksand:wght@500;600;700&family=Rozha+One&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sym" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="fl" viewBox="-20 -20 40 40">
+      <g fill="currentColor" stroke="#973044" stroke-opacity=".3" stroke-width=".6">
+        <ellipse cx="0" cy="-9.5" rx="6" ry="10"/><ellipse cx="0" cy="-9.5" rx="6" ry="10" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-9.5" rx="6" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-9.5" rx="6" ry="10" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-9.5" rx="6" ry="10" transform="rotate(288)"/>
+      </g>
+      <circle r="4.2" fill="#f1c66d"/>
+    </symbol>
+  </svg>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <main class="desk">
+    <!-- 1. Sampul -->
+    <section class="scene" id="cover" aria-labelledby="cut">
+      <!-- Kata di data-words dipisah tanda | dan jadi huruf tempel. -->
+      <h1 class="cut" id="cut" aria-label="Happy Birthday" data-words="HAPPY|BIRTHDAY"></h1>
+      <p class="hand">zeeevv</p>
+      <button class="paper-btn" id="start" type="button">buka kado</button>
+      <div class="bq bl" data-bq="0" aria-hidden="true"></div>
+      <div class="bq br" data-bq="1" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Pilih surat (kartunya dibuat otomatis dari data-tab di bawah) -->
+    <section class="scene" id="hub" hidden aria-labelledby="hub-t">
+      <h2 class="hand big" id="hub-t" tabindex="-1">pilih satu</h2>
+      <ul class="cards" id="cards"></ul>
+    </section>
+
+    <!-- 3. Baca surat -->
+    <section class="scene" id="read" hidden aria-labelledby="read-t">
+      <article class="sheet" id="sheet"></article>
+      <nav class="nav" aria-label="Navigasi surat">
+        <button class="paper-btn" id="back" type="button">pilih lain</button>
+        <button class="paper-btn" id="next" type="button">surat berikutnya</button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ✏️ Isi surat: edit teks di sini. data-tab = judul kartu dan judul surat. -->
+  <div id="letters" hidden>
+    <article data-tab="for this day">
+      <p class="to">Untuk Zeepanok,</p>
+      <p class="msg">selamat ulang tahun yaaa.. i hope world kind to you for eternity. Even though I am an atheist, I will pray that you are always happy.</p>
+      <p class="sign" lang="en">Happy Birthday!</p>
+    </article>
+    <article data-tab="for this year">
+      <p class="to">untuk zepanok,</p>
+      <p class="msg">i will always be by your side whenever you need me. i hope we can grow and learn together.</p>
+      <p class="sign">jangan sange.</p>
+    </article>
+    <article data-tab="my apologies">
+      <p class="to">Untuk Zeepanok,</p>
+      <p class="msg">I know I wasn't always the best person I could've been, and I'm sorry for the times I made things harder than they should've been. There are things I wish I had handled differently, but I don't want this letter to remind you of those moments.</p>
+      <p class="quote" lang="en">I hope the world is gentle to you.</p>
+      <p class="sign" lang="en">sorry for all my mistakes</p>
+    </article>
+  </div>
+
+  <footer class="foot">dibuat dengan <span>otak</span></footer>
+
+  <!-- Mini player. Taruh lagu.mp3 di folder yang sama. -->
+  <aside class="player" id="player" aria-label="Pemutar lagu">
+    <button class="pbtn" id="play-btn" type="button" aria-label="Putar lagu" aria-pressed="false">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+    </button>
+    <div class="pinfo">
+      <p class="ptitle">Lagu untuk Zee</p>
+      <p class="pnote" id="song-note" aria-live="polite">sesuai req</p>
+    </div>
+    <div class="pbar" aria-hidden="true"><span id="song-bar"></span></div>
+    <audio id="song" src="lagu.mp3" preload="metadata" hidden></audio>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
